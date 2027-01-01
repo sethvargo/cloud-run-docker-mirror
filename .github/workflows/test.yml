@@ -48,10 +48,10 @@ jobs:
     - run: 'go mod download'
 
     - uses: 'golangci/golangci-lint-action@v10.0.0'
-      if: ${{ runner.os == 'Linux' }}
+      if: "${{ runner.os == 'Linux' }}"
       with:
         only-new-issues: 'true'
         skip-cache: 'true'
 
-    - name: Test
-      run: make test
+    - name: 'Test'
+      run: 'make test'
