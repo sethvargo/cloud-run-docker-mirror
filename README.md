@@ -1,10 +1,11 @@
 # Cloud Run Docker Mirror
 
-**Consider using [Remote
-Repositories](https://cloud.google.com/artifact-registry/docs/repositories/remote-repo)
-or [Virtual
-Repositories](https://cloud.google.com/artifact-registry/docs/repositories/virtual-repo)
-instead!**
+> [!WARNING]
+> **This project is deprecated, and the repository is archived.** Use Artifact
+> Registry [remote repositories][remote-repo] instead. They cache images from
+> Docker Hub, GitHub Container Registry, and other registries, and there's no
+> service to run. To serve cached and private images from one address, add a
+> [virtual repository][virtual-repo].
 
 Cloud Run Docker Mirror copies images from one Docker v2 Registry to another, as
 a service. With this service, you can:
@@ -42,7 +43,7 @@ Suppose we want to mirror [postgres on the Docker Hub](https://hub.docker.com/_/
     ```sh
     gcloud run deploy "cloud-run-docker-mirror" \
       --quiet \
-      --image "us-docker.pkg.dev/vargolabs/cloud-run-docker-mirror/server" \
+      --image "ghcr.io/sethvargo/cloud-run-docker-mirror/server" \
       --platform "managed" \
       --project "${PROJECT_ID}" \
       --region "us-central1" \
@@ -108,7 +109,7 @@ This section details a full production setup using [Cloud Run][cloud-run],
     ```sh
     gcloud run deploy "cloud-run-docker-mirror" \
       --quiet \
-      --image "us-docker.pkg.dev/vargolabs/cloud-run-docker-mirror/server" \
+      --image "ghcr.io/sethvargo/cloud-run-docker-mirror/server" \
       --platform "managed" \
       --project "${PROJECT_ID}" \
       --region "us-central1" \
@@ -254,13 +255,11 @@ Where:
 
 ## Building the image
 
-The Cloud Run Docker Mirror image is hosted and is available at multiple source including Artifact Registry and GitHub Packages:
+The last published image is on GitHub Container Registry:
 
-- us-docker.pkg.dev/vargolabs/cloud-run-docker-mirror/server
-- europe-docker.pkg.dev/vargolabs/cloud-run-docker-mirror/server
-- asia-docker.pkg.dev/vargolabs/cloud-run-docker-mirror/server
-- gcr.io/vargolabs/cloud-run-docker-mirror/server
-- docker.pkg.github.com/sethvargo/cloud-run-docker-mirror/server
+```text
+ghcr.io/sethvargo/cloud-run-docker-mirror/server
+```
 
 If you would like to build and publish your own package:
 
@@ -294,3 +293,5 @@ If you would like to build and publish your own package:
 [cloud-shell]: https://cloud.google.com/shell
 [create-project]: https://cloud.google.com/resource-manager/docs/creating-managing-projects
 [gcrane]: https://github.com/google/go-containerregistry/blob/master/cmd/gcrane/README.md
+[remote-repo]: https://cloud.google.com/artifact-registry/docs/repositories/remote-repo
+[virtual-repo]: https://cloud.google.com/artifact-registry/docs/repositories/virtual-repo
